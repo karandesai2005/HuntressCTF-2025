@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFC 9309 - Robots Exclusion Protocol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        .rfc-header {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .rfc-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .rfc-meta {
+            font-size: 14px;
+            color: #666;
+        }
+        pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .table-of-contents {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #007acc;
+            margin: 20px 0;
+        }
+        .table-of-contents ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .example-box {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            white-space: pre-line;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .authors {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border: 1px solid #b3d9ff;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="rfc-header">
+        <div class="rfc-title">RFC 9309 - Robots Exclusion Protocol (REP)</div>
+        <div class="rfc-meta">
+            <strong>Authors:</strong> Koster, et al. | <strong>Category:</strong> Standards Track | <strong>Published:</strong> September 2022
+        </div>
+    </div>
+
+    <h1>Abstract</h1>
+    <p>This document specifies and extends the "Robots Exclusion Protocol" method originally defined by Martijn Koster in 1994 for service owners to control how content served by their services may be accessed, if at all, by automatic clients known as crawlers. Specifically, it adds definition language for the protocol, instructions for handling errors, and instructions for caching.</p>
+
+    <h1>Status of This Memo</h1>
+    <p>This is an Internet Standards Track document.</p>
+    <p>This document is a product of the Internet Engineering Task Force (IETF). It represents the consensus of the IETF community. It has received public review and has been approved for publication by the Internet Engineering Steering Group (IESG). Further information on Internet Standards is available in Section 2 of RFC 7841.</p>
+    <p>Information about the current status of this document, any errata, and how to provide feedback on it may be obtained at <a href="https://www.rfc-editor.org/info/rfc9309">https://www.rfc-editor.org/info/rfc9309</a>.</p>
+
+    <h1>Copyright Notice</h1>
+    <p>Copyright (c) 2022 IETF Trust and the persons identified as the document authors. All rights reserved.</p>
+    <p>This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents (<a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a>) in effect on the date of publication of this document. Please review these documents carefully, as they describe your rights and restrictions with respect to this document. Code Components extracted from this document must include Revised BSD License text as described in Section 4.e of the Trust Legal Provisions and are provided without warranty as described in the Revised BSD License.</p>
+
+    <div class="table-of-contents">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li>1. Introduction
+                <ul>
+                    <li>1.1. Requirements Language</li>
+                </ul>
+            </li>
+            <li>2. Specification
+                <ul>
+                    <li>2.1. Protocol Definition</li>
+                    <li>2.2. Formal Syntax
+                        <ul>
+                            <li>2.2.1. The User-Agent Line</li>
+                            <li>2.2.2. The "Allow" and "Disallow" Lines</li>
+                            <li>2.2.3. Special Characters</li>
+                            <li>2.2.4. Other Records</li>
+                        </ul>
+                    </li>
+                    <li>2.3. Access Method
+                        <ul>
+                            <li>2.3.1. Access Results
+                                <ul>
+                                    <li>2.3.1.1. Successful Access</li>
+                                    <li>2.3.1.2. Redirects</li>
+                                    <li>2.3.1.3. "Unavailable" Status</li>
+                                    <li>2.3.1.4. "Unreachable" Status</li>
+                                    <li>2.3.1.5. Parsing Errors</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>2.4. Caching</li>
+                    <li>2.5. Limits</li>
+                </ul>
+            </li>
+            <li>3. Security Considerations</li>
+            <li>4. IANA Considerations</li>
+            <li>5. Examples
+                <ul>
+                    <li>5.1. Simple Example</li>
+                    <li>5.2. Longest Match</li>
+                </ul>
+            </li>
+            <li>6. References
+                <ul>
+                    <li>6.1. Normative References</li>
+                    <li>6.2. Informative References</li>
+                </ul>
+            </li>
+            <li>Authors' Addresses</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h1>1. Introduction</h1>
+        <p>This document applies to services that provide resources that clients can access through URIs as defined in [RFC3986]. For example, in the context of HTTP, a browser is a client that displays the content of a web page.</p>
+        <p>Crawlers are automated clients. Search engines, for instance, have crawlers to recursively traverse links for indexing as defined in [RFC8288].</p>
+        <p>It may be inconvenient for service owners if crawlers visit the entirety of their URI space. This document specifies the rules originally defined by the "Robots Exclusion Protocol" [ROBOTSTXT] that crawlers are requested to honor when accessing URIs.</p>
+        <p><strong>These rules are not a form of access authorization.</strong></p>
+
+        <h2>1.1. Requirements Language</h2>
+        <p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.</p>
+    </div>
+
+    <div class="section">
+        <h1>2. Specification</h1>
+        
+        <h2>2.1. Protocol Definition</h2>
+        <p>The protocol language consists of rule(s) and group(s) that the service makes available in a file named "robots.txt" as described in Section 2.3:</p>
+        
+        <p><strong>Rule:</strong> A line with a key-value pair that defines how a crawler may access URIs. See Section 2.2.2.</p>
+        <p><strong>Group:</strong> One or more user-agent lines that are followed by one or more rules. The group is terminated by a user-agent line or end of file. See Section 2.2.1. The last group may have no rules, which means it implicitly allows everything.</p>
+
+        <h2>2.2. Formal Syntax</h2>
+        <p>Below is an Augmented Backus-Naur Form (ABNF) description, as described in [RFC5234].</p>
+        
+        <pre>robotstxt = *(group / emptyline)
+group = startgroupline                ; We start with a user-agent
+                                       ; line
+        *(startgroupline / emptyline)  ; ... and possibly more
+                                       ; user-agent lines
+        *(rule / emptyline)            ; followed by rules relevant
+                                       ; for the preceding
+                                       ; user-agent lines
+
+startgroupline = *WS "user-agent" *WS ":" *WS product-token EOL
+
+rule = *WS ("allow" / "disallow") *WS ":"
+       *WS (path-pattern / empty-pattern) EOL
+
+; parser implementors: define additional lines you need (for
+; example, Sitemaps).
+
+product-token = identifier / "*"
+path-pattern = "/" *UTF8-char-noctl ; valid URI path pattern
+empty-pattern = *WS
+
+identifier = 1*(%x2D / %x41-5A / %x5F / %x61-7A)
+comment = "#" *(UTF8-char-noctl / WS / "#")
+emptyline = EOL
+EOL = *WS [comment] NL ; end-of-line may have
+                        ; optional trailing comment
+NL = %x0D / %x0A / %x0D.0A
+WS = %x20 / %x09
+
+; UTF8 derived from RFC 3629, but excluding control characters
+
+UTF8-char-noctl = UTF8-1-noctl / UTF8-2 / UTF8-3 / UTF8-4
+UTF8-1-noctl = %x21 / %x22 / %x24-7F ; excluding control, space, "#"
+UTF8-2 = %xC2-DF UTF8-tail
+UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2UTF8-tail /
+          %xED %x80-9F UTF8-tail / %xEE-EF 2UTF8-tail
+UTF8-4 = %xF0 %x90-BF 2UTF8-tail / %xF1-F3 3UTF8-tail /
+          %xF4 %x80-8F 2UTF8-tail
+
+UTF8-tail = %x80-BF</pre>
+
+        <h3>2.2.1. The User-Agent Line</h3>
+        <p>Crawlers set their own name, which is called a product token, to find relevant groups. The product token MUST contain only uppercase and lowercase letters ("a-z" and "A-Z"), underscores ("_"), and hyphens ("-"). The product token SHOULD be a substring of the identification string that the crawler sends to the service. For example, in the case of HTTP [RFC9110], the product token SHOULD be a substring in the User-Agent header. The identification string SHOULD describe the purpose of the crawler. Here's an example of a User-Agent HTTP request header with a link pointing to a page describing the purpose of the ExampleBot crawler, which appears as a substring in the User-Agent HTTP header and as a product token in the robots.txt user-agent line:</p>
+
+        <div class="example-box">User-Agent: ExampleBot/1.0 (+https://example.com/bot)
+robots.txt user-agent line: User-Agent: ExampleBot</div>
+
+        <h3>2.2.2. The "Allow" and "Disallow" Lines</h3>
+        <p>The "Allow" and "Disallow" lines specify whether accessing a URL path is allowed or disallowed. The crawler MUST use the most specific rule from the robots.txt file that matches the URL path. The most specific rule is the rule that matches the longest prefix of the URL path. If no rule matches, the URL path is allowed.</p>
+
+        <h3>2.2.3. Special Characters</h3>
+        <p>The "*" character is a wildcard that matches any sequence of characters. The "$" character matches the end of the URL path.</p>
+
+        <h3>2.2.4. Other Records</h3>
+        <p>Parser implementors may define additional lines they need (for example, Sitemaps).</p>
+
+        <h2>2.3. Access Method</h2>
+        <p>The robots.txt file MUST be accessible via the same protocol and on the same host as the resources it applies to. For HTTP, the robots.txt file is typically available at the root of the host, e.g., https://example.com/robots.txt.</p>
+
+        <h3>2.3.1. Access Results</h3>
+        
+        <h4>2.3.1.1. Successful Access</h4>
+        <p>If the robots.txt file is successfully retrieved, the crawler MUST parse and apply the rules as specified in this document.</p>
+
+        <h4>2.3.1.2. Redirects</h4>
+        <p>If the robots.txt file is redirected, the crawler MUST follow the redirect and use the final robots.txt file.</p>
+
+        <h4>2.3.1.3. "Unavailable" Status</h4>
+        <p>If a server status code indicates that the robots.txt file is unavailable to the crawler, then the crawler MAY access any resources on the server. For example, in the context of HTTP, client errors are identified by status codes in the 400-499 range.</p>
+
+        <h4>2.3.1.4. "Unreachable" Status</h4>
+        <p>If the robots.txt file is unreachable due to server or network errors, this means the robots.txt file is undefined and the crawler MUST assume complete disallow. For example, in the context of HTTP, server errors are identified by status codes in the 500-599 range.</p>
+        <p>If the robots.txt file is undefined for a reasonably long period of time (for example, 30 days), crawlers MAY assume that the robots.txt file is unavailable as defined in Section 2.3.1.3 or continue to use a cached copy.</p>
+
+        <h4>2.3.1.5. Parsing Errors</h4>
+        <p>Crawlers MUST try to parse each line of the robots.txt file. Crawlers MUST use the parseable rules.</p>
+
+        <h2>2.4. Caching</h2>
+        <p>Crawlers MAY cache the fetched robots.txt file's contents. Crawlers MAY use standard cache control as defined in [RFC9111]. Crawlers SHOULD NOT use the cached version for more than 24 hours, unless the robots.txt file is unreachable.</p>
+
+        <h2>2.5. Limits</h2>
+        <p>Crawlers SHOULD impose a parsing limit to protect their systems; see Section 3. The parsing limit MUST be at least 500 kibibytes [KiB].</p>
+    </div>
+
+    <div class="section">
+        <h1>3. Security Considerations</h1>
+        <p>The Robots Exclusion Protocol is not a substitute for valid content security measures. Listing paths in the robots.txt file exposes them publicly and thus makes the paths discoverable. To control access to the URI paths in a robots.txt file, users of the protocol should employ a valid security measure relevant to the application layer on which the robots.txt file is served -- for example, in the case of HTTP, HTTP Authentication as defined in [RFC9110].</p>
+        
+        <p>To protect against attacks against their system, implementors of robots.txt parsing and matching logic should take the following considerations into account:</p>
+        
+        <p><strong>Memory management:</strong> Section 2.5 defines the lower limit of bytes that must be processed, which inherently also protects the parser from out-of-memory scenarios.</p>
+        
+        <p><strong>Invalid characters:</strong> Section 2.2 defines a set of characters that parsers and matchers can expect in robots.txt files. Out-of-bound characters should be rejected as invalid, which limits the available attack vectors that attempt to compromise the system.</p>
+        
+        <p><strong>Untrusted content:</strong> Implementors should treat the content of a robots.txt file as untrusted content, as defined by the specification of the application layer used. For example, in the context of HTTP, implementors should follow the Security Considerations section of [RFC9110].</p>
+    </div>
+
+    <div class="section">
+        <h1>4. IANA Considerations</h1>
+        <p>This document has no IANA actions.</p>
+    </div>
+
+    <div class="section">
+        <h1>5. Examples</h1>
+        
+        <h2>5.1. Simple Example</h2>
+        <p>The following example shows:</p>
+        
+        <p><strong>*:</strong> A group that's relevant to all user agents that don't have an explicitly defined matching group. It allows access to the URLs with the /publications/ path prefix, and it restricts access to the URLs with the /example/ path prefix and to all URLs with a .gif suffix. The "*" character designates any character, including the otherwise-required forward slash; see Section 2.2.</p>
+        
+        <p><strong>foobot:</strong> A regular case. A single user agent followed by rules. The crawler only has access to two URL path prefixes on the site -- /example/page.html and /example/allowed.gif. The rules of the group are missing the optional space character, which is acceptable as defined in Section 2.2.</p>
+        
+        <p><strong>barbot and bazbot:</strong> A group that's relevant for more than one user agent. The crawlers are not allowed to access the URLs with the /example/page.html path prefix but otherwise have unrestricted access to the rest of the URLs on the site.</p>
+        
+        <p><strong>quxbot:</strong> An empty group at the end of the file. The crawler has unrestricted access to the URLs on the site.</p>
+
+        <div class="example-box">User-Agent: *
+Disallow: *.gif$
+Disallow: /example/
+Allow: /publications/
+
+User-Agent: foobot
+Disallow:/
+Allow:/example/page.html
+Allow:/example/allowed.gif
+
+User-Agent: barbot
+User-Agent: bazbot
+Disallow: /example/page.html
+
+User-Agent: quxbot
+
+EOF</div>
+
+        <h2>5.2. Longest Match</h2>
+        <p>The following example shows that in the case of two rules, the longest one is used for matching. In the following case, /example/page/disallowed.gif MUST be used for the URI example.com/example/page/disallow.gif.</p>
+
+        <div class="example-box">User-Agent: foobot
+Allow: /example/page/
+Disallow: /example/page/disallowed.gif</div>
+    </div>
+
+    <div class="section">
+        <h1>6. References</h1>
+        
+        <h2>6.1. Normative References</h2>
+        <p>[RFC2046] Freed, N. and N. Borenstein, "Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types", RFC 2046, DOI 10.17487/RFC2046, November 1996, <https://www.rfc-editor.org/info/rfc2046>.</p>
+        
+        <p>[RFC2119] Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/info/rfc2119>.</p>
+        
+        <p>[RFC3629] Yergeau, F., "UTF-8, a transformation format of ISO 10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November 2003, <https://www.rfc-editor.org/info/rfc3629>.</p>
+        
+        <p>[RFC3986] Berners-Lee, T., Fielding, R., and L. Masinter, "Uniform Resource Identifier (URI): Generic Syntax", STD 66, RFC 3986, DOI 10.17487/RFC3986, January 2005, <https://www.rfc-editor.org/info/rfc3986>.</p>
+        
+        <p>[RFC5234] Crocker, D., Ed. and P. Overell, "Augmented BNF for Syntax Specifications: ABNF", STD 68, RFC 5234, DOI 10.17487/RFC5234, January 2008, <https://www.rfc-editor.org/info/rfc5234>.</p>
+        
+        <p>[RFC8174] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <https://www.rfc-editor.org/info/rfc8174>.</p>
+        
+        <p>[RFC8288] Nottingham, M., "Web Linking", RFC 8288, DOI 10.17487/RFC8288, October 2017, <https://www.rfc-editor.org/info/rfc8288>.</p>
+        
+        <p>[RFC9110] Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Semantics", STD 97, RFC 9110, DOI 10.17487/RFC9110, June 2022, <https://www.rfc-editor.org/info/rfc9110>.</p>
+        
+        <p>[RFC9111] Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Caching", STD 98, RFC 9111, DOI 10.17487/RFC9111, June 2022, <https://www.rfc-editor.org/info/rfc9111>.</p>
+
+        <h2>6.2. Informative References</h2>
+        <p>[KiB] "Kibibyte", Simple English Wikipedia, the free encyclopedia, 17 September 2020, <https://simple.wikipedia.org/wiki/Kibibyte>.</p>
+        
+        <p>[ROBOTSTXT] "The Web Robots Pages (including /robots.txt)", 2007, <https://www.robotstxt.org/>.</p>
+        
+        <p>[SITEMAPS] "What are Sitemaps? (Sitemap protocol)", April 2020, <https://www.sitemaps.org/index.html>.</p>
+    </div>
+<script src="/heartbeat.js"></script></body>
+</html>

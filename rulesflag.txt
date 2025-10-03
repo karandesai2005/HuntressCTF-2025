@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="light">
+   <head>
+      <meta charSet="utf-8" data-next-head=""/>
+      <meta name="viewport" content="width=device-width" data-next-head=""/>
+      <title data-next-head="">Huntress CTF</title>
+      <meta name="description" content="Huntress Capture the Flag" data-next-head=""/>
+      <meta name="twitter:title" content="Huntress CTF" data-next-head=""/>
+      <meta name="twitter:description" content="Huntress Capture the Flag" data-next-head=""/>
+      <meta name="twitter:image" content="/huntress-og-image.jpg" data-next-head=""/>
+      <meta property="og:title" content="Huntress CTF" data-next-head=""/>
+      <meta property="og:description" content="Huntress Capture the Flag" data-next-head=""/>
+      <meta property="og:image" content="/huntress-og-image.jpg" data-next-head=""/>
+      <meta property="og:url" content="https://ctf.huntress.com/rules" data-next-head=""/>
+      <link rel="icon" href="/api/favicon.ico"/>
+      <link rel="preload" href="/_next/static/css/b72a1d998efccef5.css?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" as="style"/>
+      <link rel="stylesheet" href="/_next/static/css/b72a1d998efccef5.css?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" data-n-g=""/>
+      <noscript data-n-css=""></noscript>1
+      <script defer="" nomodule="" src="/_next/static/chunks/polyfills-42372ed130431b0a.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe"></script><script src="/_next/static/chunks/webpack-0e0b46fbf2af2704.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/framework-568982d1f466b37f.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/main-7ae727af4c202a0d.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/pages/_app-82d6759b2ee55468.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/cd97a040-ff859ed1f44d60d2.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/74380a84-95fe29d2ccc9c940.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/2757-06297e3d8259eb0f.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/5835-2f9f97a13ddcd71f.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/3976-519b890f07165a0d.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/1482-796aea2e1bbb5c90.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/924-8bab226b2b7905ae.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/9373-20b5226e75a9da47.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/785-676e565a341f64a3.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/1316-612aaf7c51303191.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/7765-cff5c888fe2c22d4.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/7364-40120097974609a0.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/6571-a24ec2e13d628397.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/4008-8d49793b3a89ce0a.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/8114-71ba4f8d78786792.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/chunks/pages/student/ctf.huntress.com/rules-a38395b6a81e6e9c.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/kA_EP3G2SY8r8jrK-BrMo/_buildManifest.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script><script src="/_next/static/kA_EP3G2SY8r8jrK-BrMo/_ssgManifest.js?dpl=dpl_A9uxcjVEaTV3EK5w856duj5KyzNe" defer=""></script>
+      <meta name="sentry-trace" content="a2571fb193bae65886d8616e15336c00-671216981da06264-0"/>
+      <meta name="baggage" content="sentry-environment=production,sentry-release=f1ebc4a1a6b50b54841eb55b450471e5064b0cec,sentry-public_key=2a9bce58d85786ee461ea9553101c964,sentry-trace_id=a2571fb193bae65886d8616e15336c00,sentry-org_id=4506933536948224,sentry-sampled=false,sentry-sample_rand=0.13274284548273818,sentry-sample_rate=0.1"/>
+   </head>
+   <body>
+      <div id="__next">
+         <div class="flex flex-col items-center justify-center absolute inset-0">
+            <svg class="h-5 w-5 animate-spin p-[2px] text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+         </div>
+         <div class="Toastify"></div>
+      </div>
+      <script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"tenant":{"domain":"ctf.huntress.com","name":"Huntress CTF","brand":{"color":"#25BFCD","darkColor":"#07FF39","logo":"8950f679-8141-4a94-94d3-442b8aa5bb2f","darkLogo":"93690730-c178-4f2f-adcf-84069904bcc3","squareLogo":"a7e0f1aa-6efd-40a5-8ab6-cd3de01f2d4c"},"features":{"isPoweredByLabel":false},"config":{"credit_price_cents":10},"banner":null,"help":{"discord":null,"email":"support+ctf@huntresslabs.com"}},"metadata":{"title":"Huntress CTF","description":"Huntress Capture the Flag","image":"/huntress-og-image.jpg","url":"https://ctf.huntress.com/rules"},"tenantGATrackingId":null,"_sentryTraceData":"a2571fb193bae65886d8616e15336c00-aac39a810e7ed789-0","_sentryBaggage":"sentry-environment=production,sentry-release=f1ebc4a1a6b50b54841eb55b450471e5064b0cec,sentry-public_key=2a9bce58d85786ee461ea9553101c964,sentry-trace_id=a2571fb193bae65886d8616e15336c00,sentry-org_id=4506933536948224,sentry-sampled=false,sentry-sample_rand=0.13274284548273818,sentry-sample_rate=0.1"},"__N_SSP":true},"page":"/student/ctf.huntress.com/rules","query":{},"buildId":"kA_EP3G2SY8r8jrK-BrMo","isFallback":false,"isExperimentalCompile":false,"gssp":true,"scriptLoader":[]}</script>
+   </body>
+</html>
