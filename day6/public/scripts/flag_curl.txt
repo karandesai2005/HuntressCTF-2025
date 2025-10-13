@@ -1,0 +1,80 @@
+
+The vulnerability you exploited is called Server-Side Template Injection (SSTI).
+
+The Core Problem: Mixing Data and Code
+
+Template engines like EJS (the one used in this challenge) are designed to take a template file (like index.ejs) and a data object, and safely combine them to produce HTML.
+
+The Safe Way:
+The developer should give the EJS engine the template and the data separately.
+JavaScript
+
+// The SAFE way to render a template
+let template = '<p>Hello, <%= user.name %></p>';
+let data = { user: { name: "Alice" } };
+ejs.render(template, data); // Output: <p>Hello, Alice</p>
+
+In this safe method, even if user.name was something malicious like <%= 7*7 %>, EJS would treat it as simple text and the output would be <p>Hello, <%= 7*7 %></p>. It would not execute the code.
+
+The Vulnerable Way (What the challenge did):
+The developer of this challenge made a critical mistake in the server.js file. Instead of letting EJS handle the data safely, they manually inserted your input into the template before rendering.
+
+Look at this vulnerable code block from server.js:
+JavaScript
+
+// Step 1: Read the template into a simple string variable called 'data'
+fs.readFile(path.join(__dirname, 'views', 'index.ejs'), 'utf8', (err, data) => {
+    
+    // Step 2: Manually replace a placeholder with your emoji using simple text replacement.
+    // THIS IS THE VULNERABILITY.
+    const profilePage = data.replace(/<% profileEmoji %>/g, profile.emoji);
+
+    // Step 3: Render the *modified* template string.
+    const renderedHtml = ejs.render(profilePage, { profileEmoji: profile.emoji });
+    res.send(renderedHtml);
+});
+
+Because of that data.replace() call, you weren't just providing data; you were directly editing the server's template "master copy" before it was processed.
+
+Your Exploit Explained Step-by-Step
+
+Your attack was a two-stage process:
+
+Stage 1: Injection (The curl or fetch command)
+
+When you sent this command:
+JSON
+
+{
+  "emoji": "<%= global.process.mainModule.require('fs').readFileSync('flag.txt').toString() %>"
+}
+
+You weren't trying to get the flag yet. All you did was tell the server: "Hey, please store this long, weird string as the new value for the profile.emoji variable." The server happily did so.
+
+Stage 2: Execution (Refreshing the page)
+
+When you refreshed the page, your browser made a GET request to the server's main page. This triggered the vulnerable code:
+
+    The server read the index.ejs file.
+
+    It came to the data.replace(...) line. It replaced the placeholder <% profileEmoji %> with the malicious string it had stored in the profile.emoji variable.
+
+    Crucially, the template string profilePage now literally contained your payload: ... <span id="currentEmoji"><%= global.process.mainModule.require('fs').readFileSync('flag.txt').toString() %></span> ...
+
+    Finally, this modified template was handed to ejs.render(). EJS saw the <%= ... %> tags, recognized them as valid instructions it needed to execute, and ran the code inside them.
+
+    The code require('fs').readFileSync('flag.txt').toString() ran on the server, read the flag file, and its content was inserted directly into the HTML sent back to your browser.
+
+The Fix
+
+The developer could have easily prevented this by removing the data.replace() call and passing your emoji as a data variable, letting EJS do its job safely:
+JavaScript
+
+// The SECURE code
+fs.readFile(path.join(__dirname, 'views', 'index.ejs'), 'utf8', (err, data) => {
+    // Just render the original template and pass the emoji in the data object.
+    const renderedHtml = ejs.render(data, { profileEmoji: profile.emoji });
+    res.send(renderedHtml);
+});
+
+In short: you tricked the application into embedding your command into its own template, which it then obediently executed for you. Great job finding it!
